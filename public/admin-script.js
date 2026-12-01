@@ -94,6 +94,65 @@ async function adjustStock(id, change) {
   }
 }
 
+// Turn any photo the browser can display into a JPEG (or PNG if it has
+// transparency), max 1600px, so uploads never fail on odd MIME types
+// (empty type, image/x-png, image/jpg...) or on large phone photos.
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+function readAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Could not read the file'));
+    reader.readAsDataURL(file);
+  });
+}
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('This file is not a supported image. Please use a JPG, PNG or WebP photo.'));
+    img.src = src;
+  });
+}
+function hasTransparency(ctx, w, h) {
+  const data = ctx.getImageData(0, 0, w, h).data;
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 255) return true;
+  return false;
+}
+async function prepareImage(file, maxSide = 1600) {
+  const original = await readAsDataURL(file);
+  // Keep animated GIFs as they are (canvas would flatten them)
+  if (file.type === 'image/gif') return original;
+  const img = await loadImage(original);
+  const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(1, Math.round(img.naturalWidth * scale));
+  const h = Math.max(1, Math.round(img.naturalHeight * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, h);
+  let out;
+  if (hasTransparency(ctx, w, h)) {
+    out = canvas.toDataURL('image/png');
+  } else {
+    // Fill white behind JPEG so nothing turns black
+    const flat = document.createElement('canvas');
+    flat.width = w; flat.height = h;
+    const fctx = flat.getContext('2d');
+    fctx.fillStyle = '#fff';
+    fctx.fillRect(0, 0, w, h);
+    fctx.drawImage(canvas, 0, 0);
+    out = flat.toDataURL('image/jpeg', 0.88);
+  }
+  // Base64 is ~4/3 of the real size
+  if (out.length * 0.75 > MAX_UPLOAD_BYTES) {
+    if (out.startsWith('data:image/png') ) out = canvas.toDataURL('image/webp', 0.9);
+    if (out.length * 0.75 > MAX_UPLOAD_BYTES) throw new Error('Image is too large even after resizing. Please use a smaller photo.');
+  }
+  return out;
+}
+
 // Handle form submission
 document.getElementById('productForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -109,22 +168,19 @@ document.getElementById('productForm').addEventListener('submit', async (e) => {
   
   // Upload image to Cloudinary if provided
   if (imageFile) {
+    const submitBtn = document.querySelector('.btn-primary');
+    const originalText = submitBtn.textContent;
     try {
       // Show loading message
-      const submitBtn = document.querySelector('.btn-primary');
-      const originalText = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Uploading image...';
       
       // Generate unique product ID
       const productId = editingId || Date.now().toString();
       
-      // Convert image to base64
-      const base64Image = await new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result);
-        reader.readAsDataURL(imageFile);
-      });
+      // Resize + re-encode in the browser so the server always gets a clean
+      // JPEG/PNG under the size limit, whatever type the phone/browser reports
+      const base64Image = await prepareImage(imageFile);
       
       // Upload to Cloudinary via backend function
       const uploadResponse = await authFetch('/api/upload-image', {
@@ -139,8 +195,8 @@ document.getElementById('productForm').addEventListener('submit', async (e) => {
       });
       
       if (!uploadResponse.ok) {
-        const errorData = await uploadResponse.json();
-        throw new Error(errorData.error || 'Failed to upload image');
+        const errorData = await uploadResponse.json().catch(() => ({}));
+        throw new Error(errorData.error || `Failed to upload image (HTTP ${uploadResponse.status})`);
       }
       
       const uploadData = await uploadResponse.json();
@@ -149,8 +205,8 @@ document.getElementById('productForm').addEventListener('submit', async (e) => {
       submitBtn.textContent = 'Saving product...';
     } catch (error) {
       alert('Error uploading image: ' + error.message);
-      document.querySelector('.btn-primary').disabled = false;
-      document.querySelector('.btn-primary').textContent = originalText;
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
       return;
     }
   } else if (editingId) {
