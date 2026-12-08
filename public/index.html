@@ -4,64 +4,94 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="House of Elleora - Shop elegant women's accessories including hair clips, hairbands, earrings, bracelets & chains. Free delivery on orders above ₹1000. Fast shipping across India.">
-  <meta name="keywords" content="women accessories, hair clips, hairbands, earrings, bracelets, chains, kids accessories, fashion jewelry, online shopping India, House of Elleora">
+  <title>House of Elleora | Women's Accessories Online – Hair Clips, Earrings & More</title>
+  <meta name="description" content="House of Elleora (houseofelleora) – shop elegant women's and kids' accessories online in India: hair clips, hairbands, earrings, bracelets and chains. Order easily on WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="House of Elleora">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  <meta name="revisit-after" content="7 days">
-  
-  <!-- Open Graph Meta Tags for Social Media -->
-  <meta property="og:title" content="House of Elleora - Exquisite Women's Accessories">
-  <meta property="og:description" content="Discover elegant accessories for modern women. Shop hair clips, earrings, bracelets & more. Free delivery on orders above ₹1000.">
-  <meta property="og:image" content="https://houseofelleora.netlify.app/logo.png">
-  <meta property="og:url" content="https://houseofelleora.netlify.app/">
+  <meta name="theme-color" content="#d97398">
+  <link rel="canonical" href="https://houseofelleora.netlify.app/">
+  <!-- Google Search Console: paste your verification tag here, e.g.
+  <meta name="google-site-verification" content="YOUR_CODE"> -->
+
+  <!-- Open Graph (WhatsApp, Instagram, Facebook previews) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="House of Elleora">
-  
-  <!-- Twitter Card Meta Tags -->
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="House of Elleora – Her Aura, Her Charm">
+  <meta property="og:description" content="Elegant hair clips, hairbands, earrings, bracelets and chains for women and kids. Shop online across India and order on WhatsApp.">
+  <meta property="og:url" content="https://houseofelleora.netlify.app/">
+  <meta property="og:image" content="https://houseofelleora.netlify.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="House of Elleora – women's accessories">
+
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="House of Elleora - Exquisite Women's Accessories">
-  <meta name="twitter:description" content="Shop elegant women's accessories. Free delivery on orders above ₹1000.">
-  <meta name="twitter:image" content="https://houseofelleora.netlify.app/logo.png">
-  
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://houseofelleora.netlify.app/">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/logo.png">
-  
-  <title>House of Elleora - Exquisite Women's Accessories | Shop Hair Clips, Earrings & More</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="enhanced-style.css">
+  <meta name="twitter:title" content="House of Elleora – Her Aura, Her Charm">
+  <meta name="twitter:description" content="Elegant hair clips, earrings, bracelets and more. Shop online across India.">
+  <meta name="twitter:image" content="https://houseofelleora.netlify.app/og-image.jpg">
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="enhanced-style.css">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Structured Data (JSON-LD) for SEO -->
+
+  <!-- Structured data: tells Google the brand name, logo, socials and contact -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Store",
-    "name": "House of Elleora",
-    "description": "Elegant women's accessories including hair clips, hairbands, earrings, bracelets and chains",
-    "url": "https://houseofelleora.netlify.app/",
-    "logo": "https://houseofelleora.netlify.app/logo.png",
-    "image": "https://houseofelleora.netlify.app/logo.png",
-    "telephone": "+919488639502",
-    "email": "info@houseofelleora.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "IN"
-    },
-    "priceRange": "₹₹",
-    "openingHours": "Mo-Su 09:00-21:00",
-    "sameAs": [
-      "https://www.instagram.com/house.of.elleora"
-    ],
-    "paymentAccepted": "UPI, Google Pay, PhonePe, Paytm",
-    "currenciesAccepted": "INR"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://houseofelleora.netlify.app/#website",
+        "name": "House of Elleora",
+        "alternateName": ["houseofelleora", "House Of Elleora", "Elleora"],
+        "url": "https://houseofelleora.netlify.app/",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://houseofelleora.netlify.app/#organization" }
+      },
+      {
+        "@type": "OnlineStore",
+        "@id": "https://houseofelleora.netlify.app/#organization",
+        "name": "House of Elleora",
+        "alternateName": "houseofelleora",
+        "slogan": "Her Aura, Her Charm",
+        "description": "Online store for elegant women's and kids' accessories in India: hair clips, hairbands, earrings, bracelets and chains.",
+        "url": "https://houseofelleora.netlify.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://houseofelleora.netlify.app/logo.png",
+          "width": 600,
+          "height": 600
+        },
+        "image": "https://houseofelleora.netlify.app/og-image.jpg",
+        "email": "info@houseofelleora.com",
+        "telephone": "+91-9488639502",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-9488639502",
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English"]
+        },
+        "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+        "areaServed": { "@type": "Country", "name": "India" },
+        "currenciesAccepted": "INR",
+        "paymentAccepted": "UPI, Google Pay, PhonePe, Paytm",
+        "sameAs": [
+          "https://www.instagram.com/house.of.elleora",
+          "https://wa.me/919488639502"
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -94,7 +124,7 @@
       <p class="hero-subtitle">Handpicked collection of elegant accessories for modern women and kids</p>
       <div class="hero-contact">
         <p>📞 Call/WhatsApp: <a href="tel:+919488639502">+91 9488639502</a></p>
-        <p>📷 Follow us: <a href="https://www.instagram.com/house.of.elleora" target="_blank">@house.of.elleora</a></p>
+        <p>📷 Follow us: <a href="https://www.instagram.com/house.of.elleora" target="_blank" rel="noopener">@house.of.elleora</a></p>
       </div>
       <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
         Shop Collection
@@ -161,17 +191,58 @@
     <div id="products" class="products-grid"></div>
   </main>
 
+  <!-- About + FAQ: real text Google can read and rank -->
+  <section class="seo-about" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <h2 id="about-title" class="section-title">About House of Elleora</h2>
+      <p><strong>House of Elleora</strong> is an online accessories store for women and kids in India. We handpick elegant <strong>hair clips</strong>, <strong>hairbands</strong>, <strong>earrings</strong>, <strong>bracelets</strong>, <strong>chains</strong> and <strong>kids' accessories</strong> at affordable prices, so you can add a little charm to every outfit. Our promise is simple: <em>Her Aura, Her Charm</em>.</p>
+      <p>Browse the collection above, tap <em>Order on WhatsApp</em> on anything you love, and we'll confirm your order and delivery details with you directly. You can also follow new arrivals on Instagram at <a href="https://www.instagram.com/house.of.elleora" target="_blank" rel="noopener">@house.of.elleora</a>.</p>
+
+      <h2 class="section-title seo-faq-title">Frequently Asked Questions</h2>
+      <div class="seo-faq">
+        <details>
+          <summary>How do I order from House of Elleora?</summary>
+          <p>Tap "Order on WhatsApp" on any product, or message us on WhatsApp at +91 9488639502. We'll confirm the item, price and delivery details with you.</p>
+        </details>
+        <details>
+          <summary>Do you deliver across India?</summary>
+          <p>Yes. House of Elleora ships accessories to customers across India.</p>
+        </details>
+        <details>
+          <summary>What payment methods do you accept?</summary>
+          <p>We accept UPI payments, including Google Pay, PhonePe and Paytm.</p>
+        </details>
+        <details>
+          <summary>What kind of accessories do you sell?</summary>
+          <p>Hair clips, hairbands, earrings, bracelets, chains and kids' accessories, with new designs added regularly.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do I order from House of Elleora?", "acceptedAnswer": { "@type": "Answer", "text": "Tap \"Order on WhatsApp\" on any product, or message us on WhatsApp at +91 9488639502. We'll confirm the item, price and delivery details with you." } },
+      { "@type": "Question", "name": "Do you deliver across India?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. House of Elleora ships accessories to customers across India." } },
+      { "@type": "Question", "name": "What payment methods do you accept?", "acceptedAnswer": { "@type": "Answer", "text": "We accept UPI payments, including Google Pay, PhonePe and Paytm." } },
+      { "@type": "Question", "name": "What kind of accessories do you sell?", "acceptedAnswer": { "@type": "Answer", "text": "Hair clips, hairbands, earrings, bracelets, chains and kids' accessories, with new designs added regularly." } }
+    ]
+  }
+  </script>
+
   <!-- Quick View Modal -->
   <div id="quickViewModal" class="modal">
     <div class="quick-view-content">
       <!-- Prev / Next arrows -->
-      <button class="qv-nav qv-prev" id="qvPrev" onclick="navigateProduct(-1)">&#8249;</button>
-      <button class="qv-nav qv-next" id="qvNext" onclick="navigateProduct(1)">&#8250;</button>
+      <button class="qv-nav qv-prev" id="qvPrev" aria-label="Previous product" onclick="navigateProduct(-1)">&#8249;</button>
+      <button class="qv-nav qv-next" id="qvNext" aria-label="Next product" onclick="navigateProduct(1)">&#8250;</button>
 
-      <button class="qv-close" onclick="closeQuickView()">&#10005;</button>
+      <button class="qv-close" aria-label="Close" onclick="closeQuickView()">&#10005;</button>
 
       <div class="qv-image-col">
-        <img id="quickViewImage" src="" alt="" class="quick-view-image">
+        <img id="quickViewImage" src="data:," alt="Product photo" class="quick-view-image">
       </div>
       <div class="quick-view-details">
         <div class="product-category" id="quickViewCategory"></div>
@@ -242,7 +313,7 @@
   </div>
 
   <!-- Back to Top Button -->
-  <button id="backToTop" title="Back to top">↑</button>
+  <button id="backToTop" title="Back to top" aria-label="Back to top">↑</button>
 
   <!-- WhatsApp Floating Button -->
   <a href="https://wa.me/919488639502?text=Hi!%20I'm%20interested%20in%20your%20accessories" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
@@ -262,8 +333,8 @@
         </div>
         <div class="footer-section">
           <h4>Contact</h4>
-          <p>📧 Email: info@houseofelleora.com</p>
-          <p>📞 Phone: +91 9488639502</p>
+          <p>📧 Email: <a href="mailto:info@houseofelleora.com">info@houseofelleora.com</a></p>
+          <p>📞 Phone: <a href="tel:+919488639502">+91 9488639502</a></p>
           <p>💬 WhatsApp: +91 9488639502</p>
         </div>
         <div class="footer-section">

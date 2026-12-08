@@ -16,7 +16,8 @@ let currentSort = 'newest';
 
 // Load products with loading state
 async function loadProducts() {
-  showLoadingSkeleton();
+  // Products may already be in the page (added by the server for Google); only show the skeleton if empty
+  if (!document.querySelector('#products .product-card')) showLoadingSkeleton();
   
   try {
     const response = await fetch('/api/products');
@@ -25,6 +26,7 @@ async function loadProducts() {
     updateCategoryCounts();
   } catch (error) {
     console.error('Error loading products:', error);
+    if (!document.querySelector('#products .skeleton')) return; // keep server-rendered products
     document.getElementById('products').innerHTML = '<p style="text-align: center; color: red;">Error loading products. Please refresh the page.</p>';
   }
 }
@@ -80,7 +82,7 @@ function displayProducts() {
         
         <div class="product-image-wrapper" onclick="openQuickView('${product.id}')">
           <img src="${cdn(product.image, 600)}" 
-               alt="${product.name}" 
+               alt="${esc(product.name)} – ${esc(product.category)} | House of Elleora" 
                class="product-image" 
                loading="lazy"
                onerror="this.src='/images/placeholder.jpg'">
@@ -215,6 +217,7 @@ function renderQuickView(product) {
   if (!modal) return;
 
   document.getElementById('quickViewImage').src = cdn(product.image, 1000);
+  document.getElementById('quickViewImage').alt = product.name;
   document.getElementById('quickViewName').textContent = product.name;
   document.getElementById('quickViewCategory').textContent = product.category;
   document.getElementById('quickViewPrice').textContent = `₹${product.price}`;
